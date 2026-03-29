@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eye Blink Sensor Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="container">
+    <h1>👁 Eye Blink Sensor Dashboard</h1>
+    <p class="subtitle">Driver Drowsiness Detection System</p>
+
+    <!-- ================= MAIN PAGE ================= -->
+    <section id="mainPage" class="page active-page">
+
+      <!-- Top Status Cards -->
+      <div class="top-cards">
+        <div class="card">
+          <h3>Current Status</h3>
+          <p id="currentStatus">ACTIVE</p>
+        </div>
+
+        <div class="card">
+          <h3>Buzzer Status</h3>
+          <p id="buzzerStatus">OFF</p>
+        </div>
+      </div>
+
+      <!-- Current Journey Section -->
+      <div class="journey-box">
+        <h2>Current Journey</h2>
+
+        <div class="journey-details">
+          <div class="mini-card">
+            <h4>Live Time</h4>
+            <p id="liveTime">--:--:--</p>
+          </div>
+
+          <div class="mini-card">
+            <h4>Blink in Last 5 Sec</h4>
+            <p id="blinkCount">1</p>
+          </div>
+
+          <div class="mini-card">
+            <h4>Buzzer Beep Count</h4>
+            <p id="buzzerCount">0</p>
+          </div>
+        </div>
+
+        <div class="alert-box" id="alertBox">
+          ✅ Person is Active
+        </div>
+
+        <div class="graph-box">
+          <h3>Live Blink Graph</h3>
+          <canvas id="blinkChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Small Previous History Button -->
+      <div class="small-box" onclick="showPage('historyPage')">
+        📁 View Previous History
+      </div>
+
+    </section>
+
+    <!-- ================= HISTORY PAGE ================= -->
+    <section id="historyPage" class="page">
+      <h2>Previous History</h2>
+
+      <div class="history-box">
+        <table>
+          <thead>
+            <tr>
+              <th>Journey ID</th>
+              <th>Date</th>
+              <th>Start Time</th>
+              <th>End Time</th>
+              <th>Total Buzzer Alerts</th>
+            </tr>
+          </thead>
+          <tbody id="historyTable"></tbody>
+        </table>
+      </div>
+
+      <button class="back-btn" onclick="showPage('mainPage')">⬅ Back to Main Page</button>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
